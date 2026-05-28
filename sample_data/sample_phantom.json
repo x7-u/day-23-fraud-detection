@@ -1,0 +1,14 @@
+{
+  "company_name": "Britannia Engineering Group Ltd",
+  "period_label": "2026-03",
+  "base_currency": "GBP",
+  "transactions": [
+    {"transaction_id": "TX-0001", "date_time": "2026-03-02T10:30:00", "amount": 2487.50, "currency": "GBP", "counterparty": "Anglian Stationery Ltd", "description": "Stationery", "posted_by": "j.smith"},
+    {"transaction_id": "TX-0002", "date_time": "2026-03-05T11:00:00", "amount": 6850.00, "currency": "GBP", "counterparty": "Henley Logistics Ltd", "description": "Freight", "posted_by": "p.jones"},
+    {"transaction_id": "TX-0003", "date_time": "2026-03-09T13:24:00", "amount": 4280.55, "currency": "GBP", "counterparty": "Anglian Stationery Ltd", "description": "Stationery + furniture", "posted_by": "j.smith"},
+    {"transaction_id": "TX-0004", "date_time": "2026-03-14T23:30:00", "amount": 47800.00, "currency": "GBP", "counterparty": "Greystone Holdings Ltd", "description": "Consulting services", "posted_by": "m.brown"},
+    {"transaction_id": "TX-0005", "date_time": "2026-03-15T10:14:00", "amount": 1280.55, "currency": "GBP", "counterparty": "British Gas plc", "description": "March utilities", "posted_by": "j.smith"},
+    {"transaction_id": "TX-0006", "date_time": "2026-03-18T14:05:00", "amount": 9450.30, "currency": "GBP", "counterparty": "Drummond Legal LLP", "description": "Legal fees", "posted_by": "p.jones"},
+    {"transaction_id": "TX-0007", "date_time": "2026-03-23T03:42:00", "amount": 89000.00, "currency": "GBP", "counterparty": "Greystone Holdings Ltd", "description": "Phase 2 consulting", "posted_by": "m.brown"}
+  ]
+}

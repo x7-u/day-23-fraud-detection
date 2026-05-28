@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Audit. Forensic transaction monitor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="console-bar">
+  <div class="console-bar-inner">
+    <span class="brand">AUDIT<span class="dot">.</span> FRAUD CONSOLE</span>
+    <span class="pill" id="status-pill">
+      {% if env_key_ok %}DEEPSEEK LIVE{% else %}DETERMINISTIC{% endif %}
+    </span>
+  </div>
+</div>
+
+<div class="shell">
+
+  <section class="title-block">
+    <div class="eyebrow">TRANSACTION ANOMALY DETECTION  /  INTERNAL AUDIT</div>
+    <h1 class="title">Audit<span class="dot">.</span></h1>
+    <p class="subtitle">Forensic accounting console. Drop in a transaction ledger; the engine runs five fraud-detection rules (round-number payments, duplicate amounts, off-hours postings, rapid sequential payments, first-time large counterparties) and DeepSeek V4 writes the investigation note that goes with each flag.</p>
+    <div class="meta-strip">
+      <span><span class="key">Rules</span>  R1 round / R2 duplicate / R3 off-hours / R4 rapid / R5 first-time</span>
+      <span><span class="key">Capacity</span>  Up to 5,000 transactions</span>
+      <span><span class="key">URL</span>  127.0.0.1:1023</span>
+    </div>
+  </section>
+
+  <section class="compose">
+    <div class="compose-head">
+      <span>LEDGER INPUTS</span>
+      <span class="ref">AUDIT-23 / V1</span>
+    </div>
+    <div class="samples">
+      <span class="label">SAMPLE</span>
+      {% for s in samples %}
+        <button class="chip" type="button" data-sample="{{ s.id }}" title="{{ s.label }}">{{ s.id|upper }}</button>
+      {% endfor %}
+    </div>
+
+    <form id="audit-form" class="compose-form">
+      <div class="metabar">
+        <div class="field">
+          <label for="f-company">Company</label>
+          <input id="f-company" name="company_name" type="text" value="Acme Trading Ltd">
+        </div>
+        <div class="field">
+          <label for="f-period">Period label</label>
+          <input id="f-period" name="period_label" type="text" value="2026-03">
+        </div>
+        <div class="field">
+          <label for="f-currency">Currency</label>
+          <select id="f-currency" name="base_currency">
+            <option selected>GBP</option><option>USD</option><option>EUR</option>
+          </select>
+        </div>
+        <div class="field"></div>
+      </div>
+
+      <h3 class="block-head">TRANSACTION LEDGER</h3>
+      <table class="ledger-table" id="ledger-table">
+        <thead>
+          <tr>
+            <th>TX ID</th><th>DATE / TIME</th><th>AMOUNT</th>
+            <th>CCY</th><th>COUNTERPARTY</th><th>DESCRIPTION</th>
+            <th>POSTED BY</th><th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <button class="add-btn" type="button" id="add-tx-btn">+ ADD TRANSACTION</button>
+
+      <h3 class="block-head">RULE THRESHOLDS</h3>
+      <div class="threshold-grid">
+        <div class="field">
+          <label for="t-round">R1: round threshold</label>
+          <input id="t-round" name="round_threshold" type="number" step="any" value="5000">
+        </div>
+        <div class="field">
+          <label for="t-dup">R2: duplicate window (days)</label>
+          <input id="t-dup" name="duplicate_window_days" type="number" step="1" value="7">
+        </div>
+        <div class="field">
+          <label for="t-seq-n">R4: sequential count</label>
+          <input id="t-seq-n" name="sequential_min_count" type="number" step="1" value="3">
+        </div>
+        <div class="field">
+          <label for="t-seq-w">R4: sequential window (h)</label>
+          <input id="t-seq-w" name="sequential_window_hours" type="number" step="1" value="24">
+        </div>
+        <div class="field">
+          <label for="t-first">R5: first-time min amount</label>
+          <input id="t-first" name="first_time_min_amount" type="number" step="any" value="10000">
+        </div>
+        <div class="field">
+          <label for="t-ohs">R3: off-hours start</label>
+          <input id="t-ohs" name="off_hours_start" type="number" step="1" value="22">
+        </div>
+        <div class="field">
+          <label for="t-ohe">R3: off-hours end</label>
+          <input id="t-ohe" name="off_hours_end" type="number" step="1" value="6">
+        </div>
+        <div class="field"></div>
+      </div>
+
+      <div class="compose-actions">
+        <button class="btn-go" id="run-btn" type="submit">RUN DETECTION</button>
+        <label class="toggle"><input type="checkbox" id="f-skip-ai"> Skip AI (deterministic notes)</label>
+        <span class="run-status" id="run-status" hidden></span>
+      </div>
+    </form>
+  </section>
+
+  <div id="result" class="result-region" hidden>
+    <div class="summary-row" id="summary-row"></div>
+
+    <div class="tabbar">
+      <div class="tab active" data-tab="flagged">I. FLAGGED TRANSACTIONS</div>
+      <div class="tab" data-tab="notes">II. AI INVESTIGATION</div>
+      <div class="tab" data-tab="rules">III. RULE HITS</div>
+      <div class="tab" data-tab="charts">IV. FIGURES</div>
+    </div>
+    <div class="tabpanel" id="tab-flagged"></div>
+    <div class="tabpanel" id="tab-notes" hidden></div>
+    <div class="tabpanel" id="tab-rules" hidden></div>
+    <div class="tabpanel" id="tab-charts" hidden>
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3>FIG. I  /  SEVERITY BREAKDOWN</h3>
+          <img id="ch-sev" alt="Severity">
+        </div>
+        <div class="chart-card">
+          <h3>FIG. II  /  RULE HITS</h3>
+          <img id="ch-rules" alt="Rules">
+        </div>
+        <div class="chart-card full">
+          <h3>FIG. III  /  TOP FLAGGED TRANSACTIONS</h3>
+          <img id="ch-top" alt="Top">
+        </div>
+      </div>
+    </div>
+
+    <div class="exports">
+      <button class="dl-btn primary" id="dl-xlsx" type="button">XLSX WORKBOOK</button>
+      <button class="dl-btn" id="dl-flagged" type="button">FLAGGED CSV</button>
+      <button class="dl-btn" id="dl-rules" type="button">RULES CSV</button>
+      <button class="dl-btn" id="dl-notes" type="button">NOTES CSV</button>
+    </div>
+  </div>
+
+  <div class="empty" id="empty">No detection run yet. Pick a SAMPLE chip above or fill in the ledger and press <b>RUN DETECTION</b>.</div>
+
+  <div class="foot">
+    <span>AUDIT-23  /  FRAUD DETECTION CONSOLE  /  127.0.0.1:1023</span>
+    <span>RULES-BASED  /  HUMAN AUDITOR REVIEW REQUIRED</span>
+  </div>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>

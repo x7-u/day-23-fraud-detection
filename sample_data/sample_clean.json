@@ -1,0 +1,15 @@
+{
+  "company_name": "Pemberton Trading Ltd",
+  "period_label": "2026-03",
+  "base_currency": "GBP",
+  "transactions": [
+    {"transaction_id": "TX-0001", "date_time": "2026-03-03T10:14:00", "amount": 2487.50, "currency": "GBP", "counterparty": "Anglian Stationery Ltd", "description": "Office supplies", "posted_by": "j.smith"},
+    {"transaction_id": "TX-0002", "date_time": "2026-03-03T14:28:00", "amount": 1240.75, "currency": "GBP", "counterparty": "British Gas plc", "description": "March utilities", "posted_by": "j.smith"},
+    {"transaction_id": "TX-0003", "date_time": "2026-03-05T09:45:00", "amount": 3850.00, "currency": "GBP", "counterparty": "Cleanwell Services Ltd", "description": "Quarterly office cleaning", "posted_by": "p.jones"},
+    {"transaction_id": "TX-0004", "date_time": "2026-03-08T15:12:00", "amount": 8650.20, "currency": "GBP", "counterparty": "Henley Logistics Ltd", "description": "Freight to Birmingham warehouse", "posted_by": "j.smith"},
+    {"transaction_id": "TX-0005", "date_time": "2026-03-10T11:08:00", "amount": 4280.55, "currency": "GBP", "counterparty": "Anglian Stationery Ltd", "description": "Office supplies + furniture", "posted_by": "p.jones"},
+    {"transaction_id": "TX-0006", "date_time": "2026-03-12T13:30:00", "amount": 6320.00, "currency": "GBP", "counterparty": "TechSecure Networks", "description": "Quarterly cybersecurity sub.", "posted_by": "k.williams"},
+    {"transaction_id": "TX-0007", "date_time": "2026-03-15T10:50:00", "amount": 2150.00, "currency": "GBP", "counterparty": "British Gas plc", "description": "Adjustment - meter read", "posted_by": "j.smith"},
+    {"transaction_id": "TX-0008", "date_time": "2026-03-18T14:05:00", "amount": 9450.30, "currency": "GBP", "counterparty": "Drummond Legal LLP", "description": "Contract review fees", "posted_by": "p.jones"}
+  ]
+}
